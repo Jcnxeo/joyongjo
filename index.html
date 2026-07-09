@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>청소년 정신건강 확률 시뮬레이터</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="simulator-panel" aria-labelledby="page-title">
+        <div class="title-block">
+          <p class="kicker">확률 시뮬레이션 탐구</p>
+          <h1 id="page-title">청소년 정신건강 확률 시뮬레이터</h1>
+          <p>
+            질병관리청 2025년 청소년건강행태조사의 스트레스 인지율과
+            우울감 경험률을 확률값으로 두고, 표본 수가 커질수록 실험적
+            확률이 실제 자료값에 가까워지는지 확인합니다.
+          </p>
+        </div>
+
+        <form class="control-grid" id="sim-form">
+          <label>
+            성별
+            <select id="gender">
+              <option value="female">여학생</option>
+              <option value="male">남학생</option>
+            </select>
+          </label>
+
+          <label>
+            사건
+            <select id="event">
+              <option value="union">스트레스 또는 우울감</option>
+              <option value="stress">스트레스 인지</option>
+              <option value="depression">우울감 경험</option>
+              <option value="both">스트레스와 우울감 동시 경험</option>
+            </select>
+          </label>
+
+          <label>
+            표본 수
+            <select id="sample-size">
+              <option value="100">100명</option>
+              <option value="1000" selected>1,000명</option>
+              <option value="10000">10,000명</option>
+              <option value="50000">50,000명</option>
+            </select>
+          </label>
+
+          <label>
+            반복 횟수
+            <select id="runs">
+              <option value="1">1회</option>
+              <option value="10">10회</option>
+              <option value="100" selected>100회</option>
+              <option value="500">500회</option>
+            </select>
+          </label>
+
+          <button type="submit">시뮬레이션 실행</button>
+        </form>
+
+        <div class="result-layout">
+          <section class="result-card primary-result" aria-labelledby="result-title">
+            <div>
+              <p class="eyebrow">현재 조건</p>
+              <h2 id="result-title">결과 요약</h2>
+            </div>
+            <div class="metric-stack">
+              <div>
+                <span>이론 확률</span>
+                <strong id="theory-rate">0.652</strong>
+              </div>
+              <div>
+                <span>시뮬레이션 평균</span>
+                <strong id="simulation-rate">-</strong>
+              </div>
+              <div>
+                <span>평균 오차</span>
+                <strong id="error-rate">-</strong>
+              </div>
+            </div>
+            <p id="summary-text" class="summary-text">
+              실행 버튼을 누르면 가상 청소년 집단을 생성해 실제 통계자료의
+              확률값과 비교합니다.
+            </p>
+          </section>
+
+          <section class="result-card" aria-labelledby="ci-title">
+            <p class="eyebrow">95% 신뢰구간</p>
+            <h2 id="ci-title">표본 수에 따른 안정성</h2>
+            <div class="bell-curve" aria-label="표본 수에 따른 표본비율의 종모양 분포">
+              <svg id="bell-svg" viewBox="0 0 360 170" role="img">
+                <title>고정된 표준정규분포와 표본 수에 따른 신뢰구간</title>
+                <line class="axis-line" x1="24" y1="132" x2="336" y2="132"></line>
+                <path id="bell-fill" class="bell-fill" d=""></path>
+                <path id="bell-line" class="bell-line" d=""></path>
+                <line id="ci-left" class="ci-marker" x1="0" y1="34" x2="0" y2="132"></line>
+                <line id="ci-right" class="ci-marker" x1="0" y1="34" x2="0" y2="132"></line>
+                <line class="center-marker" x1="180" y1="24" x2="180" y2="132"></line>
+              </svg>
+              <div class="curve-labels" aria-hidden="true">
+                <span>-z</span>
+                <span>평균</span>
+                <span>+z</span>
+              </div>
+            </div>
+            <div class="ci-width-box">
+              <span>신뢰구간의 길이</span>
+              <strong id="ci-width">-</strong>
+            </div>
+            <p id="ci-text" class="small-copy">신뢰구간 계산 대기 중</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel large-panel">
+          <div class="section-heading">
+            <p class="eyebrow">큰수의 법칙 관찰</p>
+            <h2>표본 수별 실제 확률과 시뮬레이션 비교</h2>
+          </div>
+          <div class="chart" id="sample-chart" aria-label="표본 수별 오차 막대그래프"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">사용한 확률값</p>
+            <h2>2025년 실제 자료</h2>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>남학생</th>
+                <th>여학생</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>스트레스 인지율</td>
+                <td>0.329</td>
+                <td>0.503</td>
+              </tr>
+              <tr>
+                <td>우울감 경험률</td>
+                <td>0.217</td>
+                <td>0.299</td>
+              </tr>
+              <tr>
+                <td>스마트폰 사용시간</td>
+                <td>253.9분</td>
+                <td>293.2분</td>
+              </tr>
+              <tr>
+                <td>주중 수면시간</td>
+                <td>6.6시간</td>
+                <td>5.9시간</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <p class="eyebrow">탐구 질문</p>
+            <h2>무엇을 확인하나?</h2>
+          </div>
+          <p>
+            실제 통계자료의 비율을 이론적 확률로 설정했을 때, 표본 수가
+            증가할수록 시뮬레이션으로 얻은 상대도수가 이론적 확률에 가까워지는지
+            확인합니다.
+          </p>
+          <p>
+            동시에 표본 수가 커질수록 95% 신뢰구간의 폭이 좁아지는지도 비교합니다.
+          </p>
+        </article>
+
+        <article class="panel large-panel">
+          <div class="section-heading">
+            <p class="eyebrow">확통 개념</p>
+            <h2>사건 정의와 계산식</h2>
+          </div>
+          <div class="formula-grid">
+            <div>
+              <strong>A</strong>
+              <span>스트레스를 많이 느끼는 사건</span>
+            </div>
+            <div>
+              <strong>B</strong>
+              <span>우울감을 경험하는 사건</span>
+            </div>
+            <div>
+              <strong>A ∪ B</strong>
+              <span>스트레스 또는 우울감 중 하나 이상 경험</span>
+            </div>
+            <div>
+              <strong>A ∩ B</strong>
+              <span>스트레스와 우울감을 동시에 경험</span>
+            </div>
+          </div>
+          <p class="formula">
+            독립사건으로 가정하면 P(A ∪ B) = P(A) + P(B) - P(A)P(B)
+          </p>
+          <p class="small-copy">
+            실제 스트레스와 우울감은 서로 관련이 있을 수 있으므로, 이 계산은
+            확통 개념을 적용하기 위한 교육용 가정입니다.
+          </p>
+        </article>
+      </section>
+
+      <footer>
+        자료 출처: 질병관리청 청소년건강행태조사, KOSIS 국가통계포털.
+        이 결과는 의학적 진단이 아니라 확률 개념을 활용한 교육용 시뮬레이션입니다.
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,429 @@
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #22242a;
+  --muted: #626975;
+  --line: #dcd7cd;
+  --green: #157f70;
+  --coral: #d95b43;
+  --gold: #c28a24;
+  --blue: #345995;
+  --shadow: 0 18px 45px rgba(35, 31, 25, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(135deg, rgba(21, 127, 112, 0.12), transparent 34%),
+    linear-gradient(315deg, rgba(217, 91, 67, 0.12), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  line-height: 1.55;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.simulator-panel {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--shadow);
+}
+
+.title-block {
+  max-width: 850px;
+}
+
+.kicker,
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+h2 {
+  font-size: 1.18rem;
+}
+
+p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #343840;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+select,
+button {
+  min-height: 46px;
+  border-radius: 8px;
+}
+
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fbfaf7;
+  color: var(--ink);
+  padding: 0 12px;
+}
+
+button {
+  border: 0;
+  background: var(--green);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.94);
+}
+
+.result-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+}
+
+.result-card,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+.primary-result {
+  display: grid;
+  gap: 18px;
+}
+
+.metric-stack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric-stack div {
+  min-height: 92px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f4f0e8;
+}
+
+.metric-stack span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.metric-stack strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.summary-text {
+  min-height: 48px;
+}
+
+.bell-curve {
+  margin: 14px 0 10px;
+}
+
+.bell-curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 170px;
+  border-radius: 8px;
+  background: #f7f3eb;
+}
+
+.axis-line {
+  stroke: #c8c0b2;
+  stroke-width: 2;
+}
+
+.bell-fill {
+  fill: rgba(21, 127, 112, 0.18);
+}
+
+.bell-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.ci-marker {
+  stroke: var(--coral);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+}
+
+.center-marker {
+  stroke: var(--blue);
+  stroke-dasharray: 4 6;
+  stroke-width: 2;
+}
+
+.curve-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.curve-labels span:nth-child(2) {
+  text-align: center;
+}
+
+.curve-labels span:nth-child(3) {
+  text-align: right;
+}
+
+.ci-width-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f4f0e8;
+}
+
+.ci-width-box span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.ci-width-box strong {
+  color: var(--coral);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.small-copy {
+  font-size: 0.9rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.large-panel {
+  min-height: 310px;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: #f2eee5;
+  color: #33363b;
+}
+
+td:not(:first-child),
+th:not(:first-child) {
+  text-align: right;
+}
+
+.chart {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 88px;
+  gap: 10px;
+  align-items: center;
+}
+
+.chart-track {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eee7db;
+}
+
+.chart-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--blue);
+  transition: width 240ms ease;
+}
+
+.chart-row:nth-child(2) .chart-fill {
+  background: var(--gold);
+}
+
+.chart-row:nth-child(3) .chart-fill {
+  background: var(--green);
+}
+
+.chart-row:nth-child(4) .chart-fill {
+  background: var(--coral);
+}
+
+.chart-label,
+.chart-value {
+  color: #33363b;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.chart-value {
+  text-align: right;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.formula-grid div {
+  display: grid;
+  gap: 6px;
+  min-height: 112px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f4f0e8;
+}
+
+.formula-grid strong {
+  color: var(--coral);
+  font-size: 1.5rem;
+}
+
+.formula-grid span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.formula {
+  padding: 14px 16px;
+  border-left: 4px solid var(--green);
+  background: #f7f3eb;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+footer {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .control-grid,
+  .result-layout,
+  .dashboard-grid,
+  .formula-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-row {
+    grid-template-columns: 68px 1fr 78px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 10px;
+  }
+
+  .simulator-panel,
+  .result-card,
+  .panel {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
